@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="si">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Password Generator</h1>
+
+    <div class="controls">
+      <label>Length: <span id="lenVal">16</span></label>
+      <input id="len" type="range" min="4" max="64" value="16" />
+
+      <div class="checkboxes">
+        <label><input id="lower" type="checkbox" checked /> Lowercase (a-z)</label>
+        <label><input id="upper" type="checkbox" checked /> Uppercase (A-Z)</label>
+        <label><input id="numbers" type="checkbox" checked /> Numbers (0-9)</label>
+        <label><input id="symbols" type="checkbox" checked /> Symbols (!@#...)</label>
+      </div>
+
+      <div class="actions">
+        <button id="generate">Generate</button>
+        <button id="copy">Copy</button>
+      </div>
+
+      <div class="output">
+        <input id="result" readonly placeholder="Generated password appears here" />
+        <div id="strength" class="strength">Strength: —</div>
+      </div>
+
+      <div class="history-panel">
+        <div class="history-header">
+          <strong>History</strong>
+          <button id="clearHistory" class="small">Clear</button>
+        </div>
+        <ul id="history"></ul>
+      </div>
+    </div>
+
+    <footer>
+      <small>Simple offline generator • Local history saved in browser</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
